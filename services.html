@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services — Website Development, Billing Software & Digital Content | promote.x</title>
+  <meta name="description" content="Explore our core services: Website Development, Custom Billing Software, and Social Media & Digital Video Creation. Tailored solutions for growing businesses.">
+  <meta name="keywords" content="promote.x, website development, billing software, social media video creation, business billing, reels editing">
+  <meta name="author" content="promote.x">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Services — Website Development, Billing Software & Digital Content | promote.x">
+  <meta property="og:description" content="Explore our core services: Website Development, Custom Billing Software, and Social Media & Digital Video Creation.">
+  <meta property="og:type" content="website">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://promotex.agency/services.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <style>
+    .glass-hero {
+      padding: 160px 0 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .glass-hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(100,120,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .service-block { padding: 6rem 0; position: relative; }
+    .service-block:nth-child(even) { background: var(--bg-secondary); }
+    .service-block__inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .service-block:nth-child(even) .service-block__visual { order: -1; }
+    .service-block__icon-wrap {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 72px; height: 72px; border-radius: 20px; font-size: 2rem; margin-bottom: 1.5rem;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .icon-blue  { background: rgba(59,130,246,0.15); box-shadow: 0 0 30px rgba(59,130,246,0.2); }
+    .icon-violet{ background: rgba(139,92,246,0.15); box-shadow: 0 0 30px rgba(139,92,246,0.2); }
+    .icon-pink  { background: rgba(236,72,153,0.15); box-shadow: 0 0 30px rgba(236,72,153,0.2); }
+    .service-block h2 { font-size: clamp(1.8rem,3vw,2.6rem); margin-bottom:1.2rem; }
+    .service-block p { color: var(--text-secondary); line-height:1.9; margin-bottom:1.5rem; font-size:1.05rem; }
+    .benefit-list { list-style:none; display:grid; gap:0.9rem; margin-bottom:2.5rem; }
+    .benefit-list li {
+      display:flex; align-items:flex-start; gap:0.8rem;
+      padding:0.9rem 1.2rem; background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; font-size:0.95rem;
+    }
+    .benefit-list li .check { font-size:1.1rem; margin-top:1px; flex-shrink:0; }
+    .service-block__visual { position:relative; }
+    .glass-visual-card {
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5); padding: 8px;
+    }
+    .glass-visual-card img { border-radius: 18px; width:100%; }
+    .tech-chips { display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:2rem; }
+    .tech-chip {
+      padding: 0.35rem 0.9rem; background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px; font-size:0.78rem; font-weight:600; color: var(--text-secondary);
+    }
+    .pricing-section { padding: 6rem 0; background: var(--bg-primary); }
+    .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; margin-top:3rem; }
+    .pricing-card {
+      padding: 2.5rem 2rem; background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; position: relative; overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pricing-card:hover { transform:translateY(-8px); border-color:rgba(255,255,255,0.2); box-shadow:0 32px 64px rgba(0,0,0,0.4); }
+    .pricing-card--featured { border-color: rgba(100,120,255,0.4); background: rgba(59,130,246,0.06); box-shadow: 0 0 60px rgba(59,130,246,0.15); }
+    .pricing-card__name { font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-secondary); margin-bottom:0.8rem; }
+    .pricing-card__desc { font-size:0.9rem; color:var(--text-secondary); margin-bottom:1.8rem; }
+    .pricing-card ul { list-style:none; display:grid; gap:0.7rem; margin-bottom:2rem; }
+    .pricing-card ul li { display:flex; align-items:center; gap:0.6rem; font-size:0.9rem; }
+    .pricing-card ul li::before { content:'✓'; color:#3b82f6; font-weight:700; }
+    .services-cta { padding: 6rem 0; text-align:center; background: var(--bg-primary); position:relative; overflow:hidden; }
+    .cta-glass {
+      display:inline-block; padding: 3.5rem 4rem; background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.1); border-radius: 32px;
+      max-width:700px; margin:0 auto;
+    }
+    .cta-glass h2 { font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:1rem; }
+    .cta-glass p { color:var(--text-secondary); margin-bottom:2rem; }
+    .btn-group { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .social-icon-bar { display: flex; gap: 0.8rem; margin-top: 1rem; }
+    .social-icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); text-decoration: none; transition: all 0.3s ease;
+    }
+    .social-icon-btn:hover { background: rgba(255,255,255,0.15); color: var(--text-primary); transform: translateY(-3px); }
+    @media(max-width:900px) {
+      .service-block__inner { grid-template-columns:1fr; gap:3rem; }
+      .service-block:nth-child(even) .service-block__visual { order:0; }
+      .pricing-grid { grid-template-columns:1fr; max-width:420px; margin-left:auto; margin-right:auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== Navigation ======== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" id="nav-logo" aria-label="promote.x home">
+        <img src="assets/images/logo.jpg" alt="promote.x logo">
+      </a>
+      <div class="navbar__links" id="nav-links">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="index.html#about" class="navbar__link">About</a>
+        <a href="services.html" class="navbar__link active">Services</a>
+        <a href="portfolio.html" class="navbar__link">Portfolio</a>
+        <a href="index.html#process" class="navbar__link">Process</a>
+        <a href="index.html#testimonials" class="navbar__link">Testimonials</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta">Get Started <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======== Hero ======== -->
+  <header class="glass-hero">
+    <div class="container">
+      <span class="section-label" style="justify-content:center;">Our Specialized Services</span>
+      <h1 class="section-title" style="margin-bottom:1.2rem;">Detailed <span class="gradient-text">Service Offerings</span></h1>
+      <p class="section-subtitle" style="margin:0 auto 2.5rem; max-width:640px;">Explore how our core solutions help businesses establish an online presence, automate daily billing, and engage customers with short-form video.</p>
+      <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+        <a href="#web-development" class="btn btn--outline">🌐 Web Dev</a>
+        <a href="#software-solutions" class="btn btn--outline">⚙️ Billing Software</a>
+        <a href="#digital-marketing" class="btn btn--outline">🎬 Video Creation</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== Web Development ======== -->
+  <section class="service-block" id="web-development">
+    <div class="container">
+      <div class="service-block__inner">
+        <div class="service-block__text">
+          <div class="service-block__icon-wrap icon-blue">🌐</div>
+          <h2>Website Development</h2>
+          <p>Modern, fast and responsive websites designed to turn visitors into active customers. We build customized digital storefronts engineered around conversion and user experience.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">Business Websites</span>
+            <span class="tech-chip">Landing Pages</span>
+            <span class="tech-chip">Portfolio Sites</span>
+            <span class="tech-chip">E-Commerce Stores</span>
+            <span class="tech-chip">Website Redesign</span>
+            <span class="tech-chip">Maintenance &amp; Support</span>
+          </div>
+          <ul class="benefit-list">
+            <li><span class="check">💼</span><div><strong>Business Websites:</strong> Establish trust and communicate your brand value proposition clearly to potential clients.</div></li>
+            <li><span class="check">🚀</span><div><strong>High-Converting Landing Pages:</strong> Laser-focused layouts designed to capture leads and inquiries.</div></li>
+            <li><span class="check">🛒</span><div><strong>E-Commerce Stores:</strong> Mobile-friendly storefronts with seamless product browsing and secure checkout experience.</div></li>
+            <li><span class="check">📱</span><div><strong>Responsive Mobile Design:</strong> Flawless rendering on smartphones, tablets, and desktop computers.</div></li>
+            <li><span class="check">🛠️</span><div><strong>Redesign &amp; Maintenance:</strong> Upgrade outdated websites with modern aesthetics, fast load speeds, and ongoing updates.</div></li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary">Start Your Web Project <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="service-block__visual">
+          <div class="glass-visual-card">
+            <img src="assets/images/portfolio-ecommerce.png" alt="Website Development showcase" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Billing Software ======== -->
+  <section class="service-block" id="software-solutions">
+    <div class="container">
+      <div class="service-block__inner">
+        <div class="service-block__visual">
+          <div class="glass-visual-card">
+            <img src="assets/images/portfolio-saas.png" alt="Billing Software interface" loading="lazy">
+          </div>
+        </div>
+        <div class="service-block__text">
+          <div class="service-block__icon-wrap icon-violet">⚙️</div>
+          <h2>Billing Software</h2>
+          <p>Simple and powerful billing solutions that help businesses manage invoices, customers, products and sales records effortlessly. Say goodbye to manual spreadsheets.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">Invoice Generation</span>
+            <span class="tech-chip">Customer Database</span>
+            <span class="tech-chip">Product Catalog</span>
+            <span class="tech-chip">Sales Records</span>
+            <span class="tech-chip">Business Reports</span>
+            <span class="tech-chip">Customization</span>
+          </div>
+          <ul class="benefit-list">
+            <li><span class="check">📄</span><div><strong>Invoice Generation:</strong> Generate, print, and send digital PDF invoices to clients instantly.</div></li>
+            <li><span class="check">👥</span><div><strong>Customer Management:</strong> Keep track of customer contact information, order history, and pending balances.</div></li>
+            <li><span class="check">📦</span><div><strong>Product &amp; Service Management:</strong> Maintain inventory pricing, service catalogs, and discount structures.</div></li>
+            <li><span class="check">📊</span><div><strong>Sales &amp; Financial Reports:</strong> View daily, monthly, and annual sales trends to make informed business decisions.</div></li>
+            <li><span class="check">⚙️</span><div><strong>Business-Specific Customization:</strong> Tailored interface and invoice templates designed specifically for your workflow.</div></li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary">Request Software Consultation <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Social Media & Video ======== -->
+  <section class="service-block" id="digital-marketing">
+    <div class="container">
+      <div class="service-block__inner">
+        <div class="service-block__text">
+          <div class="service-block__icon-wrap icon-pink">🎬</div>
+          <h2>Social Media &amp; Digital Video Creation</h2>
+          <p>Creative digital content, promotional videos and social media visuals designed to make your brand stand out across Instagram, Facebook, and YouTube.</p>
+          <div class="tech-chips">
+            <span class="tech-chip">Instagram Reels</span>
+            <span class="tech-chip">Promotional Videos</span>
+            <span class="tech-chip">Social Media Creatives</span>
+            <span class="tech-chip">Product Videos</span>
+            <span class="tech-chip">Motion Graphics</span>
+            <span class="tech-chip">Video Editing</span>
+          </div>
+          <ul class="benefit-list">
+            <li><span class="check">📹</span><div><strong>Instagram Reels &amp; Shorts:</strong> Engaging short-form vertical videos edited for maximum viewer retention.</div></li>
+            <li><span class="check">🎬</span><div><strong>Promotional Product Videos:</strong> Highlight your product features or service benefits with high-quality visual edits.</div></li>
+            <li><span class="check">🖼️</span><div><strong>Social Media Creatives:</strong> Professional branded graphics for Instagram posts, Facebook ads, and banners.</div></li>
+            <li><span class="check">✨</span><div><strong>Motion Graphics &amp; Editing:</strong> Dynamic text overlays, transition effects, and branded intro graphics.</div></li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary">Get Video Creation Quote <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="service-block__visual">
+          <div class="glass-visual-card">
+            <img src="assets/images/portfolio-mobile.png" alt="Social Media Video Creation showcase" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Pricing ======== -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Service Packages</span>
+        <h2 class="section-title">Flexible <span class="gradient-text">Packages</span></h2>
+        <p class="section-subtitle">Select a package tier to request a custom quote for your business.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-card__name">Starter</div>
+          <div class="pricing-card__desc">For small businesses that need a professional online presence.</div>
+          <ul>
+            <li>Responsive Business Website</li>
+            <li>Mobile &amp; SEO Friendly</li>
+            <li>Contact Form &amp; Social Links</li>
+            <li>Technical Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--outline" style="width:100%;justify-content:center;">Get a Free Quote</a>
+        </div>
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__name">Business</div>
+          <div class="pricing-card__desc">For growing businesses that need a website and digital solutions.</div>
+          <ul>
+            <li>Custom Website / E-Commerce</li>
+            <li>Business Billing Software module</li>
+            <li>Customer &amp; Sales Dashboard</li>
+            <li>Priority Technical Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary" style="width:100%;justify-content:center;">Get a Free Quote</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card__name">Premium</div>
+          <div class="pricing-card__desc">For businesses that need a complete digital presence including website, software and content creation.</div>
+          <ul>
+            <li>Complete Web &amp; Software Solution</li>
+            <li>Social Media Video &amp; Reels Creation</li>
+            <li>Branding &amp; Motion Content</li>
+            <li>Comprehensive Service Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--outline" style="width:100%;justify-content:center;">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CTA ======== -->
+  <section class="services-cta">
+    <div class="container">
+      <div class="cta-glass">
+        <h2>Ready to Take Your Business Digital?</h2>
+        <p>Let's build something that helps your business grow online.</p>
+        <div class="btn-group">
+          <a href="contact.html" class="btn btn--primary">Let's Talk <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a href="mailto:promotex60@gmail.com" class="btn btn--outline">✉️ Send an Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Footer ======== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__logo"><img src="assets/images/logo.jpg" alt="promote.x logo"></div>
+          <div class="social-icon-bar">
+            <!-- REPLACE WITH YOUR ACTUAL SOCIAL MEDIA URLS -->
+            <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" class="social-icon-btn" aria-label="Instagram">📸</a>
+            <a href="https://facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" class="social-icon-btn" aria-label="Facebook">📘</a>
+            <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon-btn" aria-label="YouTube">▶️</a>
+            <a href="https://linkedin.com/company/YOUR_LINKEDIN_COMPANY" target="_blank" class="social-icon-btn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="services.html" class="footer__link">Services</a>
+          <a href="portfolio.html" class="footer__link">Portfolio</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+        <div class="footer__copy">© 2026 promote.x — All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+    const menuToggle = document.getElementById('nav-toggle');
+    const navLinksContainer = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinksContainer.classList.toggle('open');
+      });
+    }
+  </script>
+</body>
+</html>

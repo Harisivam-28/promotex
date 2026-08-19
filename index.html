@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>promote.x — Websites, Billing Software & Digital Content</title>
+  <meta name="description" content="promote.x builds modern websites, business billing software, and engaging social media and digital video content.">
+  <meta name="keywords" content="promote.x, website development, billing software, social media video creation, digital agency India">
+  <meta name="author" content="promote.x">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="promote.x — Websites, Billing Software & Digital Content">
+  <meta property="og:description" content="We build powerful websites, smart billing solutions, and engaging digital content that help businesses grow online.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/logo.jpg">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://promotex.agency/">
+
+  <!-- Structured Data (JSON-LD Organization Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "promote.x",
+    "url": "https://promotex.agency",
+    "logo": "https://promotex.agency/assets/images/logo.jpg",
+    "description": "promote.x builds modern websites, business billing software, and engaging social media and digital video content.",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+917904717082",
+      "contactType": "customer service",
+      "email": "promotex60@gmail.com",
+      "areaServed": "Global",
+      "availableLanguage": ["English", "Tamil"]
+    }
+  }
+  </script>
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  
+  <style>
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .why-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .why-card__icon { font-size: 2rem; margin-bottom: 1rem; }
+    .why-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .why-card p { font-size: 0.9rem; color: var(--text-secondary); }
+    
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .about-stat-item {
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      text-align: center;
+    }
+    .about-stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.4rem;
+    }
+    .about-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sample-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .social-icon-bar {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .social-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+    }
+    .social-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== Loading Screen ======== -->
+  <div class="loader" id="loader">
+    <div class="loader__logo">
+      <img src="assets/images/logo.jpg" alt="promote.x logo">
+    </div>
+    <div class="loader__bar">
+      <div class="loader__fill"></div>
+    </div>
+  </div>
+
+  <!-- ======== Navigation ======== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="navbar__inner">
+      <a href="#hero" class="navbar__logo" id="nav-logo" aria-label="promote.x home">
+        <img src="assets/images/logo.jpg" alt="promote.x logo">
+      </a>
+
+      <div class="navbar__links" id="nav-links">
+        <a href="#hero" class="navbar__link">Home</a>
+        <a href="#about" class="navbar__link">About</a>
+        <a href="services.html" class="navbar__link">Services</a>
+        <a href="portfolio.html" class="navbar__link">Portfolio</a>
+        <a href="#process" class="navbar__link">Process</a>
+        <a href="#testimonials" class="navbar__link">Testimonials</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta">
+          Get Started
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======== Hero Section ======== -->
+  <section class="hero" id="hero">
+    <div class="hero__canvas-container">
+      <canvas id="hero-canvas" aria-label="Interactive 3D digital background"></canvas>
+    </div>
+
+    <div class="hero__fallback-bg"></div>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <div class="hero__badge" id="hero-badge">
+        <span class="hero__badge-dot"></span>
+        Digital Technology Business
+      </div>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span class="line-inner">Build. <span class="gradient-text">Automate.</span> Grow. <span class="gradient-text">with promote.x</span></span></span>
+      </h1>
+
+      <p class="hero__subtitle" id="hero-subtitle">
+        We build powerful websites, smart billing solutions, and engaging digital content that help businesses grow online.
+      </p>
+
+      <div class="hero__actions" id="hero-actions">
+        <a href="contact.html" class="btn btn--primary" id="hero-cta-primary">
+          Start Your Project
+          <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="services.html" class="btn btn--outline" id="hero-cta-secondary">
+          View Our Services
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__scroll-indicator" id="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ======== Services Section ======== -->
+  <section class="services" id="services">
+    <div class="section-glow section-glow--top"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Our Core Services</span>
+        <h2 class="section-title">What We <span class="gradient-text">Provide</span></h2>
+        <p class="section-subtitle">
+          Three specialized digital solutions designed to help your business establish authority and automate operations.
+        </p>
+      </div>
+
+      <div class="services__grid" id="services-grid">
+        <!-- 01 — Website Development -->
+        <div class="service-card" id="service-web">
+          <div class="service-card__icon">🌐</div>
+          <span style="font-size: 0.75rem; color: var(--accent-indigo); font-weight: 700; text-transform: uppercase;">01 — Website Development</span>
+          <h3 class="service-card__title" style="margin-top: 0.5rem;">Website Development</h3>
+          <p class="service-card__desc">
+            Modern, fast and responsive websites designed to turn visitors into customers.
+          </p>
+          <div class="service-card__details">
+            <ul class="service-card__detail-list">
+              <li>Business websites &amp; Landing pages</li>
+              <li>Portfolio &amp; E-commerce websites</li>
+              <li>Responsive mobile-friendly design</li>
+              <li>Website redesign &amp; maintenance</li>
+            </ul>
+          </div>
+          <a href="services.html#web-development" class="btn btn--outline" style="margin-top: 1.5rem;">Learn More →</a>
+        </div>
+
+        <!-- 02 — Billing Software -->
+        <div class="service-card" id="service-software">
+          <div class="service-card__icon">⚙️</div>
+          <span style="font-size: 0.75rem; color: var(--accent-violet); font-weight: 700; text-transform: uppercase;">02 — Billing Software</span>
+          <h3 class="service-card__title" style="margin-top: 0.5rem;">Billing Software</h3>
+          <p class="service-card__desc">
+            Simple and powerful billing solutions that help businesses manage invoices, customers, products and sales.
+          </p>
+          <div class="service-card__details">
+            <ul class="service-card__detail-list">
+              <li>Business billing / Invoice generation</li>
+              <li>Customer &amp; Product management</li>
+              <li>Sales records &amp; Financial reports</li>
+              <li>Easy-to-use interface for SMBs</li>
+            </ul>
+          </div>
+          <a href="services.html#software-solutions" class="btn btn--outline" style="margin-top: 1.5rem;">Learn More →</a>
+        </div>
+
+        <!-- 03 — Social Media & Video Creation -->
+        <div class="service-card" id="service-marketing">
+          <div class="service-card__icon">🎬</div>
+          <span style="font-size: 0.75rem; color: var(--accent-purple); font-weight: 700; text-transform: uppercase;">03 — Social Media &amp; Video Creation</span>
+          <h3 class="service-card__title" style="margin-top: 0.5rem;">Social Media &amp; Video Creation</h3>
+          <p class="service-card__desc">
+            Creative digital content, promotional videos and social media visuals designed to make your brand stand out.
+          </p>
+          <div class="service-card__details">
+            <ul class="service-card__detail-list">
+              <li>Reels &amp; short-form video creation</li>
+              <li>Product &amp; Service promotional videos</li>
+              <li>Instagram / Facebook / YouTube content</li>
+              <li>Motion graphics &amp; Branding content</li>
+            </ul>
+          </div>
+          <a href="services.html#digital-marketing" class="btn btn--outline" style="margin-top: 1.5rem;">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Why Choose Us Section ======== -->
+  <section style="padding: var(--section-padding) 0; background: var(--bg-secondary);" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Why Choose Us</span>
+        <h2 class="section-title">Engineered for <span class="gradient-text">Business Growth</span></h2>
+        <p class="section-subtitle">We combine modern technology with custom creative strategy to deliver real value.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-card__icon">🚀</div>
+          <h3>Modern Technology</h3>
+          <p>Built with latest standards ensuring future-proof scalability and speed.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">🎯</div>
+          <h3>Custom Solutions</h3>
+          <p>Tailored specifically to your business requirements and brand identity.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">📱</div>
+          <h3>Mobile Responsive</h3>
+          <p>Seamless display and user experience across smartphones, tablets, and desktops.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">⚡</div>
+          <h3>Fast Performance</h3>
+          <p>Optimized code and lightweight assets for fast page loads.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">💡</div>
+          <h3>Creative Design</h3>
+          <p>Clean, professional visual language that reflects your brand values.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">📈</div>
+          <h3>Business-Focused</h3>
+          <p>Designed around user conversion, lead generation, and customer experience.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">💰</div>
+          <h3>Affordable Pricing</h3>
+          <p>Transparent quotes without unexpected costs.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">🛠️</div>
+          <h3>Ongoing Support</h3>
+          <p>Reliable communication and technical assistance whenever you need it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== About Us Section ======== -->
+  <section style="padding: var(--section-padding) 0; background: var(--bg-primary);" id="about">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; align-items: center;">
+        <div>
+          <span class="section-label">About Our Business</span>
+          <h2 class="section-title">Helping Businesses Build a <span class="gradient-text">Strong Digital Presence</span></h2>
+          <p style="color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.8;">
+            At <strong>promote.x</strong>, we help businesses establish a powerful online presence through modern website development, custom billing software, and creative digital video content.
+          </p>
+          <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.8;">
+            Our approach focuses on clean technical execution, practical business solutions, and engaging digital media tailored to your specific audience.
+          </p>
+          <a href="contact.html" class="btn btn--primary">Request a Consultation <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="about-stats">
+          <div class="about-stat-item">
+            <div class="about-stat-num">Growing</div>
+            <div class="about-stat-label">Digital Portfolio</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">Custom</div>
+            <div class="about-stat-label">Business Solutions</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">3 Core</div>
+            <div class="about-stat-label">Service Pillars</div>
+          </div>
+          <div class="about-stat-item">
+            <div class="about-stat-num">Dedicated</div>
+            <div class="about-stat-label">Client Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Interactive 3D Canvas ======== -->
+  <section class="spline-demo" style="padding: var(--section-padding) 0;">
+    <div class="container container--wide">
+      <div class="card-3d-wrapper spotlight-container" id="spline-card">
+        <div class="spotlight-effect" id="spotlight"></div>
+        <div class="card-3d-content">
+          <div class="card-3d-text">
+            <h2 class="card-3d-title gradient-text">Interactive 3D</h2>
+            <p class="card-3d-desc">
+              Bring your UI to life with 3D elements. Create memorable visual experiences that capture user attention.
+            </p>
+          </div>
+          <div class="card-3d-canvas-wrapper">
+            <canvas id="spline-canvas" aria-label="Spline 3D canvas"></canvas>
+            <div id="spline-loader" class="loader-spinner"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Portfolio Section ======== -->
+  <section class="portfolio" id="portfolio">
+    <div class="container container--wide">
+      <div class="section-header">
+        <span class="section-label">promote.x Portfolio</span>
+        <h2 class="section-title">promote.x <span class="gradient-text">Sample Projects</span></h2>
+        <p class="section-subtitle">
+          Representative samples demonstrating promote.x capabilities across website development, business billing software, and digital video content.
+        </p>
+      </div>
+
+      <div class="portfolio__grid" id="portfolio-grid">
+        <!-- Sample Project 1: Website -->
+        <div class="project-card" id="project-1" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.3" style="transform-style: preserve-3d; will-change: transform;">
+          <div class="project-card__image">
+            <img src="assets/images/portfolio-ecommerce.png" alt="Sample Corporate Website Concept" loading="lazy" style="filter: hue-rotate(45deg);">
+            <div class="project-card__image-overlay"></div>
+            <span class="project-card__tag">Websites</span>
+          </div>
+          <div class="project-card__body">
+            <span class="sample-badge">Sample Project</span>
+            <h3 class="project-card__title">Corporate Business Website</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;">Clean responsive corporate website layout built for speed and lead conversion.</p>
+            <a href="portfolio.html" class="btn btn--outline" style="font-size: 0.8rem; padding: 0.4rem 1rem;">View Details</a>
+          </div>
+        </div>
+
+        <!-- Sample Project 2: E-Commerce -->
+        <div class="project-card" id="project-2" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.3" style="transform-style: preserve-3d; will-change: transform;">
+          <div class="project-card__image">
+            <img src="assets/images/portfolio-ecommerce.png" alt="Sample E-Commerce Concept" loading="lazy">
+            <div class="project-card__image-overlay"></div>
+            <span class="project-card__tag">Websites</span>
+          </div>
+          <div class="project-card__body">
+            <span class="sample-badge">Sample Project</span>
+            <h3 class="project-card__title">E-Commerce Storefront Concept</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;">Modern online store layout with fast mobile checkout integration.</p>
+            <a href="portfolio.html" class="btn btn--outline" style="font-size: 0.8rem; padding: 0.4rem 1rem;">View Details</a>
+          </div>
+        </div>
+
+        <!-- Sample Project 3: Billing Software -->
+        <div class="project-card" id="project-3" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.3" style="transform-style: preserve-3d; will-change: transform;">
+          <div class="project-card__image">
+            <img src="assets/images/portfolio-saas.png" alt="Sample Billing Software Interface" loading="lazy">
+            <div class="project-card__image-overlay"></div>
+            <span class="project-card__tag">Billing Software</span>
+          </div>
+          <div class="project-card__body">
+            <span class="sample-badge">Sample Project</span>
+            <h3 class="project-card__title">Business Billing &amp; Invoice Software</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;">Intuitive invoicing dashboard for managing sales records and client billing.</p>
+            <a href="portfolio.html" class="btn btn--outline" style="font-size: 0.8rem; padding: 0.4rem 1rem;">View Details</a>
+          </div>
+        </div>
+
+        <!-- Sample Project 4: Social Media & Video -->
+        <div class="project-card" id="project-4" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.3" style="transform-style: preserve-3d; will-change: transform;">
+          <div class="project-card__image">
+            <img src="assets/images/portfolio-mobile.png" alt="Sample Social Media Video Concept" loading="lazy" style="filter: hue-rotate(-45deg);">
+            <div class="project-card__image-overlay"></div>
+            <span class="project-card__tag">Social Media / Video</span>
+          </div>
+          <div class="project-card__body">
+            <span class="sample-badge">Sample Project</span>
+            <h3 class="project-card__title">Promotional Reels &amp; Motion Content</h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.8rem;">Short-form video assets designed for Instagram and digital ads.</p>
+            <a href="portfolio.html" class="btn btn--outline" style="font-size: 0.8rem; padding: 0.4rem 1rem;">View Details</a>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 2.5rem;">
+        <a href="portfolio.html" class="btn btn--primary">Explore Full Portfolio →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Process Section ======== -->
+  <section class="process" id="process">
+    <div class="section-glow section-glow--top"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">4-Step Process</span>
+        <h2 class="section-title">How We <span class="gradient-text">Work</span></h2>
+        <p class="section-subtitle">A clear methodology from initial discovery to final project delivery.</p>
+      </div>
+
+      <div class="process__timeline" id="process-timeline">
+        <div class="process__line"></div>
+        <div class="process__line-fill"></div>
+
+        <div class="process__step" id="process-step-1">
+          <div class="process__step-number">01</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Discover</h3>
+            <p class="process__step-desc">Understand the client's business goals, target audience, and specific project requirements.</p>
+          </div>
+        </div>
+
+        <div class="process__step" id="process-step-2">
+          <div class="process__step-number">02</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Plan</h3>
+            <p class="process__step-desc">Create the strategy, visual design concepts, and technical implementation plan.</p>
+          </div>
+        </div>
+
+        <div class="process__step" id="process-step-3">
+          <div class="process__step-number">03</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Build</h3>
+            <p class="process__step-desc">Develop the website, software, or digital video content with clean code and high quality standards.</p>
+          </div>
+        </div>
+
+        <div class="process__step" id="process-step-4">
+          <div class="process__step-number">04</div>
+          <div class="process__step-content">
+            <h3 class="process__step-title">Launch &amp; Support</h3>
+            <p class="process__step-desc">Deliver and launch the project, offering ongoing assistance and technical support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Testimonials Section (Placeholder) ======== -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">Client <span class="gradient-text">Feedback</span></h2>
+      </div>
+
+      <div style="max-width: 600px; margin: 0 auto; text-align: center; padding: 3rem 2rem; background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;">
+        <div style="font-size: 2rem; margin-bottom: 1rem;">💬</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Client Reviews Coming Soon</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Client testimonials will be added here as projects are completed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Pricing / Packages Section ======== -->
+  <section style="padding: var(--section-padding) 0; background: var(--bg-secondary);" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Service Packages</span>
+        <h2 class="section-title">Flexible <span class="gradient-text">Packages</span></h2>
+        <p class="section-subtitle">Choose the package that fits your stage of growth.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        <div class="pricing-card">
+          <div class="pricing-card__name">Starter</div>
+          <div class="pricing-card__desc">For small businesses that need a professional online presence.</div>
+          <ul style="list-style: none; margin-bottom: 2rem;">
+            <li>✓ Responsive Business Website</li>
+            <li>✓ Mobile &amp; SEO Friendly</li>
+            <li>✓ Contact Form &amp; Social Links</li>
+            <li>✓ Ongoing Technical Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--outline" style="width:100%; justify-content:center;">Get a Free Quote</a>
+        </div>
+
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__name">Business</div>
+          <div class="pricing-card__desc">For growing businesses that need a website and digital solutions.</div>
+          <ul style="list-style: none; margin-bottom: 2rem;">
+            <li>✓ Custom Website / E-Commerce</li>
+            <li>✓ Business Billing Software module</li>
+            <li>✓ Customer &amp; Sales Management</li>
+            <li>✓ Priority Technical Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--primary" style="width:100%; justify-content:center;">Get a Free Quote</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__name">Premium</div>
+          <div class="pricing-card__desc">For businesses that need a complete digital presence including website, software &amp; content creation.</div>
+          <ul style="list-style: none; margin-bottom: 2rem;">
+            <li>✓ Complete Web &amp; Software Solution</li>
+            <li>✓ Social Media Video &amp; Reels Creation</li>
+            <li>✓ Branding &amp; Motion Content</li>
+            <li>✓ Comprehensive Service Support</li>
+          </ul>
+          <a href="contact.html" class="btn btn--outline" style="width:100%; justify-content:center;">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Call To Action ======== -->
+  <section style="padding: 6rem 0; background: var(--bg-primary); text-align: center; position: relative; overflow: hidden;">
+    <div class="container">
+      <div style="max-width: 700px; margin: 0 auto; padding: 3.5rem; background: rgba(255,255,255,0.04); backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.1); border-radius: 32px;">
+        <h2 style="font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 1rem;">Ready to Take Your Business Digital?</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem; font-size: 1.1rem;">Let's build something that helps your business grow.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="contact.html" class="btn btn--primary" style="font-size: 1.05rem; padding: 1rem 2.5rem;">Let's Talk <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a href="mailto:promotex60@gmail.com" class="btn btn--outline" style="font-size: 1.05rem; padding: 1rem 2rem;">✉️ Send an Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Contact Section ======== -->
+  <section class="contact" id="contact">
+    <div class="section-glow section-glow--top"></div>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Contact Us</span>
+        <h2 class="section-title">Get in Touch <span class="gradient-text">Today</span></h2>
+      </div>
+
+      <div class="contact__wrapper">
+        <div class="contact__info" id="contact-info">
+          <p class="contact__text">
+            Have a project in mind? We'd love to discuss how we can help you build your website, billing software, or digital video content.
+          </p>
+
+          <h3 class="contact__title" style="margin-top: 2rem;">Contact Details</h3>
+          
+          <div class="contact__detail">
+            <span class="contact__detail-label">Phone Support</span>
+            <a href="tel:+917904717082" class="contact__detail-value contact-phone-text">+91 7904717082</a>
+          </div>
+
+          <div class="contact__detail">
+            <span class="contact__detail-label">Email</span>
+            <a href="mailto:promotex60@gmail.com" class="contact__detail-value contact-email-text">promotex60@gmail.com</a>
+          </div>
+
+          <div class="contact__detail">
+            <span class="contact__detail-label">Location</span>
+            <span class="contact__detail-value">Online / Global (Operating from India)</span>
+          </div>
+
+          <!-- Social Media Links (Placeholders marked for easy replacement) -->
+          <div style="margin-top: 1.5rem;">
+            <span class="contact__detail-label" style="display:block; margin-bottom: 0.5rem;">Connect With Us</span>
+            <div class="social-icon-bar">
+              <!-- REPLACE WITH YOUR ACTUAL SOCIAL MEDIA URLS -->
+              <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" class="social-icon-btn" aria-label="Instagram">📸</a>
+              <a href="https://facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" class="social-icon-btn" aria-label="Facebook">📘</a>
+              <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon-btn" aria-label="YouTube">▶️</a>
+              <a href="https://linkedin.com/company/YOUR_LINKEDIN_COMPANY" target="_blank" class="social-icon-btn" aria-label="LinkedIn">💼</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="flex: 1; min-width: 300px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); background: rgba(0,0,0,0.3); backdrop-filter: blur(20px); box-shadow: 0 24px 60px rgba(0,0,0,0.4); padding: 8px;">
+          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf3z6Nw-bQZafStcjKqiA9JB85kgKbF7d92GHgI2-TRzDmoRQ/viewform?embedded=true" width="100%" height="800" frameborder="0" marginheight="0" marginwidth="0" style="display: block; width: 100%; border: none; border-radius: 16px; filter: invert(90%) hue-rotate(180deg); mix-blend-mode: lighten;">Loading…</iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Footer ======== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div style="max-width: 320px;">
+          <div class="footer__logo">
+            <img src="assets/images/logo.jpg" alt="promote.x logo">
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.8rem; line-height: 1.6;">
+            We build powerful websites, smart billing solutions, and engaging digital content that help businesses grow online.
+          </p>
+          <div class="social-icon-bar" style="margin-top: 1rem;">
+            <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" class="social-icon-btn" aria-label="Instagram">📸</a>
+            <a href="https://facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" class="social-icon-btn" aria-label="Facebook">📘</a>
+            <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon-btn" aria-label="YouTube">▶️</a>
+            <a href="https://linkedin.com/company/YOUR_LINKEDIN_COMPANY" target="_blank" class="social-icon-btn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+
+        <div class="footer__links">
+          <a href="#hero" class="footer__link">Home</a>
+          <a href="#about" class="footer__link">About</a>
+          <a href="services.html" class="footer__link">Services</a>
+          <a href="portfolio.html" class="footer__link">Portfolio</a>
+          <a href="#process" class="footer__link">Process</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+
+        <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.5rem;">
+          <div>&copy; 2026 promote.x — All rights reserved.</div>
+          <div style="display: flex; gap: 1rem;">
+            <a href="#" style="color: var(--text-secondary);">Privacy Policy</a>
+            <span>•</span>
+            <a href="#" style="color: var(--text-secondary);">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======== Scripts ======== -->
+  <script src="js/config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" crossorigin="anonymous"></script>
+
+  <!-- Spline Runtime -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.18/build/spline-viewer.js"></script>
+  <script type="module">
+    import { Application } from 'https://unpkg.com/@splinetool/runtime@1.9.18/build/runtime.js';
+    const canvas = document.getElementById('spline-canvas');
+    const loader = document.getElementById('spline-loader');
+    if (canvas) {
+      const app = new Application(canvas);
+      app.load('https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode').then(() => {
+        if(loader) loader.style.display = 'none';
+      }).catch(() => {
+        if(loader) loader.style.display = 'none';
+      });
+    }
+    const card = document.getElementById('spline-card');
+    const spotlight = document.getElementById('spotlight');
+    if (card && spotlight) {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        spotlight.style.transform = `translate(${e.clientX - rect.left - 100}px, ${e.clientY - rect.top - 100}px)`;
+      });
+      card.addEventListener('mouseenter', () => { spotlight.style.opacity = '1'; });
+      card.addEventListener('mouseleave', () => { spotlight.style.opacity = '0'; });
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+  <!-- App Scripts -->
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

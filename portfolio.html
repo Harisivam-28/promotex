@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Web, Software & Digital Projects | promote.x</title>
+  <meta name="description" content="Explore sample project concepts for website development, custom billing software, and digital video creation by promote.x.">
+  <meta name="keywords" content="promote.x, portfolio, sample projects, web development, billing software, video content">
+  <meta name="author" content="promote.x">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Portfolio — Web, Software & Digital Projects | promote.x">
+  <meta property="og:description" content="Explore sample project concepts for website development, custom billing software, and digital video creation.">
+  <meta property="og:type" content="website">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://promotex.agency/portfolio.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <style>
+    .portfolio-hero {
+      padding: 160px 0 90px;
+      text-align: center;
+      background: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-hero::before {
+      content: '';
+      position: absolute;
+      top: -300px; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 900px;
+      background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .filter-tab {
+      padding: 0.5rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.25);
+      color: var(--text-primary);
+    }
+    .case-studies-wrap { padding: 5rem 0; background: var(--bg-secondary); }
+    .case-study {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-bottom: 7rem;
+      padding: 3rem;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .case-study:hover {
+      border-color: rgba(255,255,255,0.14);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    }
+    .case-study::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: -100px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      opacity: 0.4;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .case-study--web::before { background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%); }
+    .case-study--ecom::before { background: radial-gradient(circle, rgba(16,185,129,0.25) 0%, transparent 70%); right:-100px; left:auto; }
+    .case-study--billing::before { background: radial-gradient(circle, rgba(139,92,246,0.3) 0%, transparent 70%); }
+    .case-study--marketing::before { background: radial-gradient(circle, rgba(236,72,153,0.25) 0%, transparent 70%); right:-100px; left:auto; }
+    .case-study:nth-child(even) .case-study__visual { order: -1; }
+    .case-study:last-child { margin-bottom: 0; }
+    .case-study__image-wrap { perspective: 1200px; position: relative; }
+    .case-study__image { border-radius: 24px; overflow: visible; }
+    .case-study__image img {
+      width: 100%; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+      transform-style: preserve-3d; will-change: transform;
+      transition: transform 0.1s linear; display: block;
+    }
+    .case-study__content { position: relative; z-index: 2; }
+    .project-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.75rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      margin-bottom: 0.8rem; backdrop-filter: blur(10px);
+    }
+    .tag-web      { background: rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.3); color:#93c5fd; }
+    .tag-ecom     { background: rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#6ee7b7; }
+    .tag-billing  { background: rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.3); color:#c4b5fd; }
+    .tag-marketing{ background: rgba(236,72,153,0.15); border:1px solid rgba(236,72,153,0.3); color:#f9a8d4; }
+    .sample-pill {
+      display: inline-block; padding: 0.2rem 0.7rem; background: rgba(255,255,255,0.08);
+      border-radius: 4px; font-size: 0.7rem; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem;
+    }
+    .case-study h2 { font-size: clamp(1.6rem,2.5vw,2.2rem); margin-bottom: 1rem; }
+    .case-study__desc { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem; }
+    .case-study__stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
+    .stack-chip {
+      padding: 0.28rem 0.75rem; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.09); border-radius: 999px;
+      font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;
+    }
+    .stats-section {
+      padding: 5rem 0; background: var(--bg-primary);
+      border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .stat-card {
+      text-align: center; padding: 2rem 1.5rem;
+      background: rgba(255,255,255,0.03); backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 24px; transition: transform 0.3s, border-color 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-8px); border-color: rgba(255,255,255,0.18); }
+    .stat-card__num {
+      font-size: 1.6rem; font-weight: 800; font-family: var(--font-heading);
+      background: var(--gradient-accent); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.2; margin-bottom: 0.5rem;
+    }
+    .stat-card__label { font-size: 0.85rem; color: var(--text-secondary); }
+    .portfolio-cta { padding: 6rem 0; text-align: center; background: var(--bg-primary); position: relative; overflow: hidden; }
+    .glass-cta-box {
+      max-width: 680px; margin: 0 auto; padding: 3.5rem;
+      background: rgba(255,255,255,0.04); backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 32px;
+    }
+    .glass-cta-box h2 { font-size: clamp(1.8rem,3vw,2.4rem); margin-bottom: 1rem; }
+    .glass-cta-box p { color: var(--text-secondary); margin-bottom: 2rem; }
+    .social-icon-bar { display: flex; gap: 0.8rem; margin-top: 1rem; }
+    .social-icon-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); text-decoration: none; transition: all 0.3s ease;
+    }
+    .social-icon-btn:hover { background: rgba(255,255,255,0.15); color: var(--text-primary); transform: translateY(-3px); }
+    @media (max-width: 900px) {
+      .case-study { grid-template-columns: 1fr; padding: 2rem; gap: 2.5rem; }
+      .case-study:nth-child(even) .case-study__visual { order: 0; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======== Navigation ======== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="navbar__inner">
+      <a href="index.html" class="navbar__logo" id="nav-logo" aria-label="promote.x home">
+        <img src="assets/images/logo.jpg" alt="promote.x logo">
+      </a>
+      <div class="navbar__links" id="nav-links">
+        <a href="index.html" class="navbar__link">Home</a>
+        <a href="index.html#about" class="navbar__link">About</a>
+        <a href="services.html" class="navbar__link">Services</a>
+        <a href="portfolio.html" class="navbar__link active">Portfolio</a>
+        <a href="index.html#process" class="navbar__link">Process</a>
+        <a href="index.html#testimonials" class="navbar__link">Testimonials</a>
+        <a href="contact.html" class="navbar__link">Contact</a>
+        <a href="contact.html" class="btn btn--primary navbar__cta">Get Started <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <button class="navbar__toggle" id="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======== Hero ======== -->
+  <header class="portfolio-hero">
+    <div class="container">
+      <span class="section-label" style="justify-content:center;">promote.x Portfolio</span>
+      <h1 class="section-title">promote.x <span class="gradient-text">Project Portfolio</span></h1>
+      <p class="section-subtitle" style="margin:0 auto 2.5rem; max-width:640px;">Explore sample project concepts built by <strong>promote.x</strong> demonstrating our technical expertise in Website Development, Billing Software, and Social Media Video Creation.</p>
+      <div class="filter-tabs" id="portfolio-filters">
+        <button class="filter-tab active" data-filter="all">All Projects</button>
+        <button class="filter-tab" data-filter="Websites">Websites</button>
+        <button class="filter-tab" data-filter="Billing Software">Billing Software</button>
+        <button class="filter-tab" data-filter="Social Media">Social Media &amp; Video</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== Stats ======== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card__num">Growing</div><div class="stat-card__label">Digital Portfolio</div></div>
+        <div class="stat-card"><div class="stat-card__num">Custom</div><div class="stat-card__label">Business Solutions</div></div>
+        <div class="stat-card"><div class="stat-card__num">3 Core</div><div class="stat-card__label">Service Categories</div></div>
+        <div class="stat-card"><div class="stat-card__num">Dedicated</div><div class="stat-card__label">Client Assistance</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Case Studies ======== -->
+  <section class="case-studies-wrap">
+    <div class="container container--wide" id="dynamic-portfolio-container">
+
+      <!-- Sample Project 1: Website Development -->
+      <div class="case-study case-study--web" data-category="Websites">
+        <div class="case-study__visual">
+          <div class="case-study__image-wrap">
+            <div class="case-study__image" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25">
+              <img src="assets/images/portfolio-ecommerce.png" alt="Sample Corporate Business Website Concept" loading="lazy" style="filter:hue-rotate(45deg);">
+            </div>
+          </div>
+        </div>
+        <div class="case-study__content">
+          <div class="sample-pill">Sample Project</div>
+          <span class="project-tag tag-web">🌐 Website Development</span>
+          <h2>Corporate Business Website</h2>
+          <p class="case-study__desc">A responsive corporate website concept designed to present company credentials, outline services clearly, and convert visitors into qualified leads.</p>
+          <div class="case-study__stack">
+            <span class="stack-chip">HTML5</span><span class="stack-chip">CSS3</span><span class="stack-chip">JavaScript</span><span class="stack-chip">Responsive Design</span><span class="stack-chip">SEO</span>
+          </div>
+          <a href="contact.html" class="btn btn--outline">Start a Similar Project <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <!-- Sample Project 2: E-Commerce -->
+      <div class="case-study case-study--ecom" data-category="Websites">
+        <div class="case-study__content">
+          <div class="sample-pill">Sample Project</div>
+          <span class="project-tag tag-ecom">🛒 E-Commerce Website</span>
+          <h2>Modern E-Commerce Storefront</h2>
+          <p class="case-study__desc">An e-commerce store concept featuring product category filtering, intuitive mobile shopping cart experience, and streamlined checkout flow.</p>
+          <div class="case-study__stack">
+            <span class="stack-chip">E-Commerce</span><span class="stack-chip">Payment Gateway</span><span class="stack-chip">Product Catalog</span><span class="stack-chip">Mobile First</span>
+          </div>
+          <a href="contact.html" class="btn btn--outline">Build an E-Store <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="case-study__visual">
+          <div class="case-study__image-wrap">
+            <div class="case-study__image" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25">
+              <img src="assets/images/portfolio-ecommerce.png" alt="Sample E-Commerce Storefront Concept" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Project 3: Billing Software -->
+      <div class="case-study case-study--billing" data-category="Billing Software">
+        <div class="case-study__visual">
+          <div class="case-study__image-wrap">
+            <div class="case-study__image" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25">
+              <img src="assets/images/portfolio-saas.png" alt="Sample Billing Software Dashboard Concept" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="case-study__content">
+          <div class="sample-pill">Sample Project</div>
+          <span class="project-tag tag-billing">⚙️ Billing Software</span>
+          <h2>Automated Business Billing Software</h2>
+          <p class="case-study__desc">A custom invoicing software concept created to automate customer billing records, invoice PDF creation, product cataloging, and financial reporting for small and medium businesses.</p>
+          <div class="case-study__stack">
+            <span class="stack-chip">Billing Engine</span><span class="stack-chip">Invoice Generator</span><span class="stack-chip">Customer Database</span><span class="stack-chip">Sales Reports</span>
+          </div>
+          <a href="contact.html" class="btn btn--outline">Develop Billing Software <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <!-- Sample Project 4: Social Media & Video -->
+      <div class="case-study case-study--marketing" data-category="Social Media">
+        <div class="case-study__content">
+          <div class="sample-pill">Sample Project</div>
+          <span class="project-tag tag-marketing">🎬 Social Media &amp; Video</span>
+          <h2>Promotional Reels &amp; Video Content</h2>
+          <p class="case-study__desc">Creative digital video content concept tailored for Instagram, Facebook, and YouTube shorts, combining motion graphics and brand storytelling.</p>
+          <div class="case-study__stack">
+            <span class="stack-chip">Short-form Reels</span><span class="stack-chip">Promotional Videos</span><span class="stack-chip">Motion Graphics</span><span class="stack-chip">Branding</span>
+          </div>
+          <a href="contact.html" class="btn btn--outline">Create Video Content <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="case-study__visual">
+          <div class="case-study__image-wrap">
+            <div class="case-study__image" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.25">
+              <img src="assets/images/portfolio-mobile.png" alt="Sample Social Media Video Concept" loading="lazy" style="filter:hue-rotate(-45deg);">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======== Testimonials Placeholder ======== -->
+  <section style="padding: 5rem 0; background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header" style="text-align: center;">
+        <span class="section-label" style="justify-content: center;">Client Reviews</span>
+        <h2 class="section-title">Testimonials</h2>
+      </div>
+      <div style="max-width: 600px; margin: 0 auto; text-align: center; padding: 3rem 2rem; background: rgba(255,255,255,0.03); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 24px;">
+        <div style="font-size: 2rem; margin-bottom: 1rem;">💬</div>
+        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">Client Feedback</h3>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Client testimonials will be added here as projects are completed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== CTA ======== -->
+  <section class="portfolio-cta">
+    <div class="container">
+      <div class="glass-cta-box">
+        <h2>Ready to Take Your Business Digital?</h2>
+        <p>Let's build something that helps your business grow online.</p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+          <a href="contact.html" class="btn btn--primary">Start Your Project <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a href="mailto:promotex60@gmail.com" class="btn btn--outline">✉️ Send an Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Footer ======== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div>
+          <div class="footer__logo"><img src="assets/images/logo.jpg" alt="promote.x logo"></div>
+          <div class="social-icon-bar">
+            <!-- REPLACE WITH YOUR ACTUAL SOCIAL MEDIA URLS -->
+            <a href="https://instagram.com/YOUR_INSTAGRAM_HANDLE" target="_blank" class="social-icon-btn" aria-label="Instagram">📸</a>
+            <a href="https://facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" class="social-icon-btn" aria-label="Facebook">📘</a>
+            <a href="https://youtube.com/@YOUR_YOUTUBE_CHANNEL" target="_blank" class="social-icon-btn" aria-label="YouTube">▶️</a>
+            <a href="https://linkedin.com/company/YOUR_LINKEDIN_COMPANY" target="_blank" class="social-icon-btn" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <a href="index.html" class="footer__link">Home</a>
+          <a href="services.html" class="footer__link">Services</a>
+          <a href="portfolio.html" class="footer__link">Portfolio</a>
+          <a href="contact.html" class="footer__link">Contact</a>
+        </div>
+        <div class="footer__copy">© 2026 promote.x — All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+    const menuToggle = document.getElementById('nav-toggle');
+    const navLinksContainer = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinksContainer.classList.toggle('open');
+      });
+    }
+
+    // Category filtering
+    const filterButtons = document.querySelectorAll('#portfolio-filters .filter-tab');
+    const caseStudies = document.querySelectorAll('.case-study');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.getAttribute('data-filter');
+        caseStudies.forEach(study => {
+          if (cat === 'all' || study.getAttribute('data-category') === cat) {
+            study.style.display = 'grid';
+          } else {
+            study.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.case-study').forEach((el) => {
+      gsap.from(el, {
+        scrollTrigger: { trigger: el, start: 'top 85%' },
+        y: 50, opacity: 0, duration: 0.8, ease: 'power3.out'
+      });
+    });
+  </script>
+</body>
+</html>
